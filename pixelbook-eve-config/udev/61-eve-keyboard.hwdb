@@ -1,0 +1,17 @@
+# 2017 Google Pixelbook (eve) top-row & special keys mapping
+# Install to /etc/udev/hwdb.d/61-eve-keyboard.hwdb
+# Apply with: sudo systemd-hwdb update && sudo udevadm trigger
+
+evdev:atkbd:dmi:bvn*:bvr*:bd*:svnGoogle:pnEve:*
+ KEYBOARD_KEY_3b=back
+ KEYBOARD_KEY_3c=forward
+ KEYBOARD_KEY_3d=refresh
+ KEYBOARD_KEY_3e=f11
+ KEYBOARD_KEY_3f=scale
+ KEYBOARD_KEY_40=brightnessdown
+ KEYBOARD_KEY_41=brightnessup
+ KEYBOARD_KEY_42=mute
+ KEYBOARD_KEY_43=volumedown
+ KEYBOARD_KEY_44=volumeup
+ KEYBOARD_KEY_db=leftmeta
+ KEYBOARD_KEY_58=f12
