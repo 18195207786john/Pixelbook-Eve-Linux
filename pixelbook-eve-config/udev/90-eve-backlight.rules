@@ -1,0 +1,2 @@
+# Allow users in the 'video' group to adjust Pixelbook keyboard backlight
+SUBSYSTEM=="leds", KERNEL=="chromeos::kbd_backlight", ACTION=="add", RUN+="/bin/chgrp video /sys/class/leds/%k/brightness", RUN+="/bin/chmod g+w /sys/class/leds/%k/brightness"
