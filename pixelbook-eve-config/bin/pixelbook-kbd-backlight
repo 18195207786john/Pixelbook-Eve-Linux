@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LED_PATH="/sys/class/leds/chromeos::kbd_backlight/brightness"
+MAX_PATH="/sys/class/leds/chromeos::kbd_backlight/max_brightness"
+
+if [[ ! -f "$LED_PATH" ]]; then
+  echo "未找到键盘背光设备: $LED_PATH" >&2
+  exit 1
+fi
+
+CUR=$(cat "$LED_PATH")
+MAX=$(cat "$MAX_PATH" 2>/dev/null || echo 100)
+STEP=$((MAX / 10))
+[[ $STEP -lt 1 ]] && STEP=1
+
+case "${1:-status}" in
+  up)
+    NEXT=$((CUR + STEP))
+    [[ $NEXT -gt $MAX ]] && NEXT=$MAX
+    echo "$NEXT" > "$LED_PATH"
+    ;;
+  down)
+    NEXT=$((CUR - STEP))
+    [[ $NEXT -lt 0 ]] && NEXT=0
+    echo "$NEXT" > "$LED_PATH"
+    ;;
+  status)
+    echo "当前键盘背光: $CUR / $MAX"
+    ;;
+  *)
+    if [[ "$1" =~ ^[0-9]+$ ]]; then
+      VAL=$1
+      [[ $VAL -gt $MAX ]] && VAL=$MAX
+      echo "$VAL" > "$LED_PATH"
+    else
+      echo "用法: pixelbook-kbd-backlight [up|down|status|<0-$MAX>]" >&2
+      exit 1
+    fi
+    ;;
+esac
